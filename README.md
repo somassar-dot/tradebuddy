@@ -37,6 +37,26 @@ Einstieg/Stop/Zielen/Positionsgröße und einen interaktiven HTML-Report.
 > `COMPANY_OVERVIEW`, `NEWS_SENTIMENT`, Tagesdaten > 100 Tage – Tradebuddy berechnet
 > Marktkapitalisierung & Kennzahlen selbst und nutzt Wochendaten für den Langfristtrend.
 
+## Zusatz-Skills: trader-skill
+
+Eingebunden ist die Skill-Sammlung [trader-skill](https://github.com/Jakeschincariol/trader-skill)
+(MIT, Jake Schincariol): 11 Skills auf Basis öffentlicher Daten, ohne API-Schlüssel.
+
+| Befehl | Nutzen für Tradebuddy |
+|---|---|
+| `/trader-analyst` | Quartalszahlen direkt aus SEC-Filings, Ersatz bei erschöpftem Alpha-Vantage-Limit |
+| `/trader-news` | News und 8-K-Meldungen je Ticker, Ersatz für das kostenpflichtige News-Sentiment |
+| `/trader-pelosi` | Aktiengeschäfte von Kongressmitgliedern |
+| `/trader-copycat` | Depots großer Investoren aus 13F-Meldungen nachbauen |
+| `/trader-screener` | Watchlist nach eigenen Regeln filtern |
+| `/trader-alerts` | Kursalarme, NYSE-Handelszeiten |
+| `/trader-budget` · `/trader-risk` · `/trader-broker` | Positionsgröße, Risikoprüfung, Order-Ticket – eine Order nur mit deinem ausdrücklichen Ja, standardmäßig Papierkonto |
+| `/trader-rebalance` · `/trader-tax` | Depot neu gewichten, steuerliche Einstandskurse (US-Steuerrecht) |
+
+Einmalig setzen (SEC verlangt eine Kennung): `export SEC_USER_AGENT="Vorname Nachname du@example.com"`.
+Aktualisieren: `scripts/sync_trader_skill.sh --update`. Persönliche Depotdaten landen in `trader/` und
+werden nicht ins Repository übernommen.
+
 ## Nutzung ohne Claude (lokal)
 
 ```bash
@@ -60,6 +80,7 @@ app/              Tradebuddy-App: Eingabefeld für jeden Ticker, läuft als clau
 data/<TICKER>/     Rohdaten (daily.csv, weekly.csv, income.json, …)
 reports/           Erzeugte Reports (.html/.md/.json) + Analystenkommentare
 tests/             python3 tests/test_engine.py
+vendor/trader-skill/  Zusatz-Skills (unverändert, MIT) · scripts/sync_trader_skill.sh
 ```
 
 ## Scoring-Logik

@@ -3,3 +3,6 @@ __pycache__/
 .pytest_cache/
 data/*/.*.raw
 .env
+
+# Persönliche Depot-/Orderdaten der trader-Skills (Repo ist öffentlich!)
+trader/

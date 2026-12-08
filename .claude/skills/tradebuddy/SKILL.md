@@ -52,6 +52,23 @@ Bei `rate_limit`-Fehler: 2 s warten, einmal wiederholen. Ist das Tageslimit ersc
 mit vorhandenen Daten weiterarbeiten und Lücken im Report benennen. Fehlen
 Finanzberichte, Kennzahlen per Websuche ergänzen und in `extra` übergeben (s. u.).
 
+## Schritt 1b – Kostenlose Zusatzquellen (trader-skill, ohne API-Schlüssel)
+Die eingebundene Skill-Sammlung `trader-*` (MIT, Jake Schincariol, siehe
+`vendor/trader-skill.UPSTREAM.txt`) liest öffentliche Daten von SEC EDGAR, dem
+US-Repräsentantenhaus und Yahoo. Sie verbraucht **kein** Alpha-Vantage-Kontingent.
+Vorher einmal `SEC_USER_AGENT="Name email"` setzen (SEC-Pflicht; nie die Adresse
+des Nutzers raten, sondern ihn fragen).
+
+| Wofür | Skill / Befehl | Wann |
+|---|---|---|
+| Quartalszahlen direkt aus 10-Q/10-K (Umsatz, Margen, EPS, TTM) und letzte Earnings-8-K | `/trader-analyst` · `python3 .claude/skills/trader-analyst/facts.py <TICKER>` | Gegenprobe zu Alpha Vantage; **Ersatz**, wenn das Tageslimit erreicht ist |
+| News und 8-K-Meldungen je Ticker | `/trader-news` · `python3 .claude/skills/trader-news/news.py --tickers <TICKER> --hours 72` | Ersatz für das kostenpflichtige `NEWS_SENTIMENT` |
+| Aktiengeschäfte von Kongressmitgliedern (STOCK Act) | `/trader-pelosi` | Ergänzt die Insider-Daten: Hat ein Abgeordneter den Wert gehandelt? |
+| Was große Investoren halten (13F) | `/trader-copycat` | Optional: Hält z. B. Berkshire den Wert, gekauft/verkauft im letzten Quartal? |
+| Kursalarme und NYSE-Handelszeiten | `/trader-alerts` | Stop und Ziele aus dem Trade-Plan als Alarm hinterlegen |
+
+Ergebnisse aus diesen Skills im Kommentar als eigene Quelle nennen (SEC-Link).
+
 ## Schritt 2 – Qualitative Recherche (Websuche / Perplexity)
 Mit `WebSearch` (mode `standard`, Anfragen gebündelt in einem Turn) recherchieren:
 1. Aktuelle Nachrichten, Guidance, letzte Quartalszahlen-Reaktion
@@ -82,6 +99,18 @@ Engine-Logik (zum Erklären):
 - **Fair Value:** 50 % DCF (Basis), 30 % wachstumsadjustiertes KGV, 20 % Analystenziel.
 - **Gewichtung:** invest 60/30/10, swing 25/65/10, balanced 45/45/10 (Fund./Technik/Sentiment).
 - **Vetos:** Altman-Gefahrenzone ⇒ kein Kauf; Abwärtstrend/Überbewertung ⇒ kein „Starker Kauf“.
+
+## Schritt 3b – Vom Trade-Plan zur Order (nur auf ausdrücklichen Wunsch)
+Tradebuddy selbst handelt nie. Will der Nutzer den Plan umsetzen, geht es nur über
+diese Kette, jeder Schritt mit Bestätigung:
+1. `/trader-budget`: Positionsgröße aus Depot, Cash-Puffer und Höchstanteil je Aktie
+   (Stückzahl aus dem Tradebuddy-Plan als Obergrenze übernehmen).
+2. `/trader-risk`: prüft jede Order gegen die Limits (PASS/BLOCK).
+3. `/trader-broker`: zeigt das Ticket. Eine Order geht nur nach **ausdrücklichem „Ja“
+   des Nutzers für genau diese Order** und dem Bestätigungsdialog des Broker-Connectors
+   hinaus. Standard ist ein Papierkonto (Alpaca Paper). Nie API-Schlüssel im Chat.
+Depot- und Orderdaten liegen in `trader/` und sind per `.gitignore` vom öffentlichen
+Repository ausgeschlossen.
 
 ## Schritt 4 – Analystenkommentar
 Schreibe `reports/<TICKER>_notes.md` (Deutsch, prägnant) und führe Schritt 3 erneut mit
