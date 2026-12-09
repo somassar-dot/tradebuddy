@@ -53,6 +53,8 @@ Eingebunden ist die Skill-Sammlung [trader-skill](https://github.com/Jakeschinca
 | `/trader-budget` · `/trader-risk` · `/trader-broker` | Positionsgröße, Risikoprüfung, Order-Ticket – eine Order nur mit deinem ausdrücklichen Ja, standardmäßig Papierkonto |
 | `/trader-rebalance` · `/trader-tax` | Depot neu gewichten, steuerliche Einstandskurse (US-Steuerrecht) |
 
+**Täglicher Insider-Report:** `python3 scripts/insider_report.py` wertet alle SEC-Form-4-Meldungen seit dem letzten Werktag aus (Käufe, Verkäufe, 10b5-1-Pläne, Watchlist-Treffer).
+
 Einmalig setzen (SEC verlangt eine Kennung): `export SEC_USER_AGENT="Vorname Nachname du@example.com"`.
 Aktualisieren: `scripts/sync_trader_skill.sh --update`. Persönliche Depotdaten landen in `trader/` und
 werden nicht ins Repository übernommen.
