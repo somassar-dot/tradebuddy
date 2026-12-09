@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Täglicher Insider-Report aus SEC Form 4 (nur Standardbibliothek).
+"""Täglicher Insider-Report: SEC Form 4, US-Kongress (PTR), Berkshire und ARK (13F).
 
 Liest die aktuellen Form-4-Meldungen von SEC EDGAR seit einem Datum, wertet jede
 Transaktion aus und schreibt einen Markdown-Report: Käufe am offenen Markt (Code P),
@@ -20,13 +20,18 @@ import datetime as dt
 import json
 import os
 import re
+import subprocess
 import sys
+import tempfile
 import time
 import urllib.request
 import xml.etree.ElementTree as ET
 
 ATOM = {"a": "http://www.w3.org/2005/Atom"}
 FEED = "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=4&count=100&start={start}&output=atom"
+PTR = ".claude/skills/trader-pelosi/ptr.py"
+F13 = ".claude/skills/trader-copycat/edgar13f.py"
+INVESTORS = {"1067983": "Berkshire Hathaway (Warren Buffett / Greg Abel)", "1697748": "ARK Invest (Cathie Wood)"}
 DEFAULT_WATCH = "NVDA,PANW,META,MSFT,AMZN,AVGO,TSM,ANET,AMD,AAPL,GOOGL,CRWD"
 
 
@@ -182,6 +187,90 @@ def report(rows: list[dict], since: str, watch: set[str], n_filings: int, top: i
     return "\n".join(L)
 
 
+def run_json(args: list[str], timeout: int = 300):
+    env = dict(os.environ)
+    if "SEC_USER_AGENT" not in env:
+        env["SEC_USER_AGENT"] = user_agent()
+    out = subprocess.run([sys.executable, *args, "--json"], capture_output=True, text=True, timeout=timeout, env=env)
+    if out.returncode != 0:
+        raise RuntimeError((out.stderr or out.stdout).strip()[-300:])
+    return json.loads(out.stdout)
+
+
+def congress_section(days: int, watch: set[str], top: int) -> str:
+    since = (dt.date.today() - dt.timedelta(days=days)).isoformat()
+    L = [f"## US-Kongress (STOCK Act, gemeldet seit {dt.date.fromisoformat(since).strftime('%d.%m.')})", ""]
+    try:
+        pel = run_json([PTR, "index", "--member", "pelosi", "--limit", "1"])
+        filings = run_json([PTR, "index", "--since", since, "--limit", "500"])
+    except Exception as ex:  # noqa: BLE001
+        return "\n".join(L + [f"Kongress-Daten nicht abrufbar: {ex}", ""])
+    buys, sells, tmp = [], [], tempfile.mkdtemp()
+    for f in filings:
+        try:
+            d = run_json([PTR, "fetch", f["doc_id"], "--filed", f["filed"], "--pdf-dir", tmp], timeout=120)
+        except Exception:  # noqa: BLE001
+            continue
+        for r in d.get("rows", []):
+            row = (f["name"].replace("Hon. ", ""), f.get("district", ""), r)
+            (buys if str(r.get("type", "")).startswith("P") else sells).append(row)
+    recent = (dt.date.today() - dt.timedelta(days=90)).isoformat()
+    stock = lambda x: x[2].get("ticker") and x[2].get("asset_type", "ST") in ("ST", "") and str(x[2].get("date", "")) >= recent  # noqa: E731
+    who = {"self": "selbst", "spouse": "Ehepartner", "joint": "gemeinsam", "dependent": "Kind"}
+    L += ["**Käufe (Aktien)**", "", "| Abgeordneter | Aktie | Wer | Handelstag | Betrag |", "|---|---|---|---|---|"]
+    sb = sorted(filter(stock, buys), key=lambda x: (str(x[2].get("date", "")), x[2].get("amount_high") or 0), reverse=True)
+    for name, dist, r in sb[:top]:
+        mark = " 👁" if r["ticker"] in watch else ""
+        L.append(f"| {name} ({dist}) | **{r['ticker']}**{mark} {str(r.get('asset',''))[:30]} | {who.get(r.get('owner_name') or 'self', r.get('owner_name'))} | {dt.date.fromisoformat(r['date']).strftime('%d.%m.%y') if r.get('date') else ''} | {r.get('amount','')} |")
+    if not sb:
+        L.append("| – | keine Aktienkäufe gemeldet | | | |")
+    agg: dict = {}
+    for name, _, r in filter(stock, sells):
+        k = (r["ticker"], name.split()[-1])
+        agg[k] = agg.get(k, 0) + (r.get("amount_high") or 0)
+    ss = sorted(agg.items(), key=lambda kv: -kv[1])
+    if ss:
+        L += ["", "**Größte Verkäufe (Aktien, Obergrenze der Spannen summiert):** " + ", ".join(
+            f"{t}{' 👁' if t in watch else ''} ({n}, bis {format(v, ',.0f').replace(',', '.')} $)" for (t, n), v in ss[:top])]
+    hits = sorted({r["ticker"] for _, _, r in filter(stock, buys + sells) if r["ticker"] in watch})
+    L += ["", f"Watchlist-Treffer: {', '.join(hits) if hits else 'keine'}. 👁 = Watchlist."]
+    if pel:
+        p = pel[0]
+        L.append(f"Nancy Pelosi: letzte Meldung vom {dt.date.fromisoformat(p['filed']).strftime('%d.%m.%Y')} ([PDF]({p['url']}))"
+                 + (" – **neu in diesem Zeitraum**" if p["filed"] >= since else ", seitdem nichts Neues."))
+    L += ["Meldungen erfolgen bis zu 45 Tage nach dem Trade, Beträge nur als Spannen. Senat nicht enthalten.", ""]
+    return "\n".join(L)
+
+
+def investors_section(top: int, watch: set[str]) -> str:
+    L = ["## Große Investoren (13F, quartalsweise)", ""]
+    for cik, label in INVESTORS.items():
+        try:
+            d = run_json([F13, "diff", cik, "--combine"])
+        except Exception as ex:  # noqa: BLE001
+            L += [f"**{label}:** nicht abrufbar ({ex})", ""]
+            continue
+        m, ch = d["meta"], d["changes"]
+        fresh = (dt.date.today() - dt.date.fromisoformat(m["filed"])).days <= 7
+        L.append(f"**{label}** – Quartal bis {dt.date.fromisoformat(m['period']).strftime('%d.%m.%Y')}, "
+                 f"gemeldet {dt.date.fromisoformat(m['filed']).strftime('%d.%m.%Y')}" + (" – **NEU**" if fresh else ""))
+        def pick(status, key):
+            xs = [c for c in ch if c["status"] == status and c.get("ticker")
+                  and max(c.get("value_after") or 0, c.get("value_before") or 0) >= 1e6]
+            return sorted(xs, key=key)[:top]
+        val = lambda c: -(c.get("value_after") or c.get("value_before") or 0)  # noqa: E731
+        fmt = lambda c: f"{c['ticker']}{' 👁' if c['ticker'] in watch else ''}"  # noqa: E731
+        new, add = pick("NEW", val), pick("ADDED", val)
+        trim, out = pick("TRIMMED", val), pick("SOLD OUT", val)
+        if new: L.append("- Neu: " + ", ".join(fmt(c) for c in new))
+        if add: L.append("- Aufgestockt: " + ", ".join(f"{fmt(c)} (+{c['change_pct']:.0f} %)" if c.get("change_pct") else fmt(c) for c in add))
+        if trim: L.append("- Reduziert: " + ", ".join(f"{fmt(c)} ({c['change_pct']:.0f} %)" if c.get("change_pct") else fmt(c) for c in trim))
+        if out: L.append("- Komplett verkauft: " + ", ".join(fmt(c) for c in out))
+        L.append("")
+    L += ["13F zeigt Bestände zum Quartalsende, gemeldet bis 45 Tage später. Nächste Meldungen bis Mitte Februar.", ""]
+    return "\n".join(L)
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description="Täglicher Insider-Report aus SEC Form 4")
     ap.add_argument("--since", help="ab Meldedatum YYYY-MM-DD (Standard: letzter Werktag)")
@@ -189,12 +278,23 @@ def main(argv=None) -> None:
     ap.add_argument("--top", type=int, default=15)
     ap.add_argument("--out", help="Markdown-Datei schreiben")
     ap.add_argument("--json", help="Rohdaten als JSON schreiben")
+    ap.add_argument("--congress-days", type=int, default=7, help="Kongress-Meldungen der letzten N Tage (0 = aus)")
+    ap.add_argument("--no-investors", action="store_true", help="Abschnitt Berkshire/ARK weglassen")
     a = ap.parse_args(argv)
     since = a.since or last_business_day(dt.date.today()).isoformat()
     sec = Sec(user_agent())
     filings = collect(sec, since)
     rows = parse(sec, filings)
-    md = report(rows, since, {t.strip().upper() for t in a.watchlist.split(",") if t.strip()}, len(filings), a.top)
+    watch = {t.strip().upper() for t in a.watchlist.split(",") if t.strip()}
+    md = report(rows, since, watch, len(filings), a.top)
+    extra = []
+    if a.congress_days > 0:
+        extra.append(congress_section(a.congress_days, watch, a.top))
+    if not a.no_investors:
+        extra.append(investors_section(10, watch))
+    if extra:
+        tail = "Quelle: SEC EDGAR, aktuelle Form-4-Meldungen. Keine Anlageberatung."
+        md = md.replace(tail, "\n".join(extra) + "\nQuellen: SEC EDGAR (Form 4, 13F), US House Clerk (PTR). Keine Anlageberatung.")
     if a.out:
         os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
         with open(a.out, "w", encoding="utf-8") as fh:
