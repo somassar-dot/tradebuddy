@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Täglicher Insider-Report: SEC Form 4, US-Kongress (PTR), Berkshire und ARK (13F).
+"""Täglicher Insider-Report: SEC Form 4, US-Kongress (PTR), ARK-Tagestrades, Berkshire und ARK (13F).
 
 Liest die aktuellen Form-4-Meldungen von SEC EDGAR seit einem Datum, wertet jede
 Transaktion aus und schreibt einen Markdown-Report: Käufe am offenen Markt (Code P),
@@ -271,6 +271,41 @@ def investors_section(top: int, watch: set[str]) -> str:
     return "\n".join(L)
 
 
+ARK_FUNDS = ["ARKK", "ARKQ", "ARKW", "ARKG", "ARKF", "ARKX"]
+
+
+def ark_section(watch: set[str]) -> str:
+    """Tägliche ARK-Trades über arkfunds.io (wertet ARKs tägliche Handelsmeldungen aus)."""
+    L = ["## ARK Invest – tägliche Trades (Cathie Wood)", ""]
+    agg: dict = {}
+    day = None
+    for fund in ARK_FUNDS:
+        try:
+            req = urllib.request.Request(f"https://arkfunds.io/api/v2/etf/trades?symbol={fund}",
+                                         headers={"User-Agent": "Mozilla/5.0 (Tradebuddy)"})
+            data = json.loads(urllib.request.urlopen(req, timeout=30).read())
+        except Exception as ex:  # noqa: BLE001
+            L.append(f"{fund}: nicht abrufbar ({ex})")
+            continue
+        for t in data.get("trades", []):
+            day = max(day or "", t.get("date", ""))
+            k = (t.get("ticker") or t.get("company", "?"), t.get("direction", "?"))
+            a = agg.setdefault(k, {"company": t.get("company", ""), "shares": 0, "pct": 0.0, "funds": []})
+            a["shares"] += t.get("shares") or 0
+            a["pct"] = max(a["pct"], t.get("etf_percent") or 0)
+            a["funds"].append(fund)
+    if not agg:
+        return "\n".join(L + ["Keine ARK-Trades abrufbar.", ""])
+    L.append(f"Handelstag {dt.date.fromisoformat(day).strftime('%d.%m.%Y')} · alle Fonds ({', '.join(ARK_FUNDS)})")
+    for direction, label in (("Buy", "Käufe"), ("Sell", "Verkäufe")):
+        xs = sorted(((k[0], v) for k, v in agg.items() if k[1] == direction), key=lambda kv: -kv[1]["pct"])
+        L += ["", f"**{label}:** " + (", ".join(
+            f"{t}{' 👁' if t in watch else ''} ({format(int(v['shares']), ',').replace(',', '.')} Stk., {'/'.join(v['funds'])}, {format(v['pct'], '.2f').replace('.', ',')} % des ETF)"
+            for t, v in xs) or "keine")]
+    L += ["", "Gewicht = Anteil am jeweiligen ETF; ARK handelt oft täglich in kleinen Tranchen. Quelle: arkfunds.io (ARK-Handelsmeldungen).", ""]
+    return "\n".join(L)
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description="Täglicher Insider-Report aus SEC Form 4")
     ap.add_argument("--since", help="ab Meldedatum YYYY-MM-DD (Standard: letzter Werktag)")
@@ -279,7 +314,8 @@ def main(argv=None) -> None:
     ap.add_argument("--out", help="Markdown-Datei schreiben")
     ap.add_argument("--json", help="Rohdaten als JSON schreiben")
     ap.add_argument("--congress-days", type=int, default=7, help="Kongress-Meldungen der letzten N Tage (0 = aus)")
-    ap.add_argument("--no-investors", action="store_true", help="Abschnitt Berkshire/ARK weglassen")
+    ap.add_argument("--no-investors", action="store_true", help="Abschnitt Berkshire/ARK (13F) weglassen")
+    ap.add_argument("--no-ark", action="store_true", help="tägliche ARK-Trades weglassen")
     a = ap.parse_args(argv)
     since = a.since or last_business_day(dt.date.today()).isoformat()
     sec = Sec(user_agent())
@@ -290,11 +326,13 @@ def main(argv=None) -> None:
     extra = []
     if a.congress_days > 0:
         extra.append(congress_section(a.congress_days, watch, a.top))
+    if not a.no_ark:
+        extra.append(ark_section(watch))
     if not a.no_investors:
         extra.append(investors_section(10, watch))
     if extra:
         tail = "Quelle: SEC EDGAR, aktuelle Form-4-Meldungen. Keine Anlageberatung."
-        md = md.replace(tail, "\n".join(extra) + "\nQuellen: SEC EDGAR (Form 4, 13F), US House Clerk (PTR). Keine Anlageberatung.")
+        md = md.replace(tail, "\n".join(extra) + "\nQuellen: SEC EDGAR (Form 4, 13F), US House Clerk (PTR), arkfunds.io (ARK). Keine Anlageberatung.")
     if a.out:
         os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
         with open(a.out, "w", encoding="utf-8") as fh:
