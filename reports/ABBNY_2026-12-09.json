@@ -1,0 +1,204 @@
+{
+  "ticker": "ABBNY",
+  "name": "ABB Ltd (ADR)",
+  "datum": "2026-12-09",
+  "kurs": 81.72,
+  "währung": "USD",
+  "horizont": "invest",
+  "gesamt": 30.3,
+  "urteil": "VERKAUFEN / MEIDEN",
+  "konfidenz": "mittel",
+  "scores": {
+    "Fundamental": null,
+    "Technik": 30.3,
+    "Sentiment": null
+  },
+  "technik": {
+    "score": 30.3,
+    "trend": "Abwärtstrend",
+    "teilscores": {
+      "Langfristtrend": 15,
+      "Mittelfristtrend": 34,
+      "Momentum": 40.0,
+      "Volumen": 30.8413,
+      "Struktur": 55.0,
+      "Relative Stärke": 16.2851
+    },
+    "indikatoren": {
+      "sma10w": 82.554,
+      "sma40w": 94.4771,
+      "sma40w_slope_4w_pct": -0.5558,
+      "rsi14w": 40.4004,
+      "macd_w_hist": -1.3673,
+      "high_52w": 110.2,
+      "low_52w": 72.144,
+      "dist_52w_high_pct": -25.8439,
+      "pos_in_52w_range_pct": 25.163,
+      "sma20": 81.313,
+      "sma50": 86.4094,
+      "ema21": 82.2311,
+      "rsi14": 46.5955,
+      "macd": -1.0939,
+      "macd_signal": -1.6721,
+      "macd_hist": 0.5782,
+      "bb_upper": 85.3153,
+      "bb_lower": 77.3107,
+      "atr14": 2.0197,
+      "atr_pct": 2.4715,
+      "adx14": 20.2868,
+      "plus_di": 27.18,
+      "minus_di": 37.7647,
+      "stoch_k": 67.3349,
+      "stoch_d": 66.3915,
+      "vol_ratio": 1.2496,
+      "up_down_volume": 0.646,
+      "ext_ema21_atr": -0.2515,
+      "dist_support_atr": 0.2079,
+      "rel_strength_3m_pp": -11.4979,
+      "rel_strength_6m_pp": -21.9574
+    },
+    "performance": {
+      "1M": 6.5728,
+      "3M": -16.3476,
+      "6M": -24.6612,
+      "1J": 12.9187,
+      "3J": 98.9156,
+      "YTD": 12.231,
+      "1W": -1.185
+    },
+    "unterstützungen": [
+      [
+        81.3,
+        2
+      ],
+      [
+        79.71,
+        2
+      ],
+      [
+        76.21,
+        6
+      ],
+      [
+        73.75,
+        2
+      ],
+      [
+        72.14,
+        1
+      ]
+    ],
+    "widerstände": [
+      [
+        83.37,
+        1
+      ],
+      [
+        85.33,
+        1
+      ],
+      [
+        87.54,
+        3
+      ],
+      [
+        89.97,
+        2
+      ],
+      [
+        91.91,
+        6
+      ]
+    ],
+    "signale": [
+      [
+        "Trend",
+        "Langfristiger Abwärtstrend: Kurs < SMA10w < SMA40w, SMA40w fällt",
+        -2
+      ],
+      [
+        "Trend",
+        "Death Cross (SMA10w unter SMA40w) in den letzten 8 Wochen",
+        -1.5
+      ],
+      [
+        "Momentum",
+        "RSI 47 – bärische Zone",
+        -0.5
+      ],
+      [
+        "Volumen",
+        "Distribution: Volumen an Down-Tagen überwiegt (0.6×)",
+        -1
+      ],
+      [
+        "Struktur",
+        "Kurs direkt an Unterstützung 81.30 (enges Stop-Risiko)",
+        0.5
+      ],
+      [
+        "Rel. Stärke",
+        "Underperformance vs. Benchmark: -11.5 PP (3M), -22.0 PP (6M)",
+        -1
+      ]
+    ]
+  },
+  "fundamental": {
+    "score": null,
+    "teilscores": {},
+    "kennzahlen": {},
+    "piotroski": null,
+    "altman": {},
+    "dcf": {},
+    "fair_value": {},
+    "signale": [
+      [
+        "Daten",
+        "Keine Finanzberichte vorhanden – Fundamental-Score nicht berechenbar",
+        0
+      ]
+    ]
+  },
+  "news": {
+    "score": null,
+    "artikel": 0,
+    "top": []
+  },
+  "insider": {
+    "score": null,
+    "käufe": 0,
+    "verkäufe": 0
+  },
+  "plan": {
+    "setup": "Nur bei Trendwende: Kauf erst über Widerstand",
+    "einstieg_zone": [
+      83.37,
+      83.98
+    ],
+    "einstieg": 83.67,
+    "stop": 80.29,
+    "stop_abstand_%": 4.04,
+    "ziele": [
+      87.54,
+      89.97
+    ],
+    "crv": [
+      1.14,
+      1.86
+    ],
+    "stück": 29,
+    "positionswert": 2426.52,
+    "risiko_eur": 98.1,
+    "hürden": [
+      85.33
+    ],
+    "konto": 10000,
+    "risiko_%": 1.0,
+    "atr": 2.02
+  },
+  "warnungen": [
+    "Datenlücke: 'income' fehlt – Ergebnis eingeschränkt.",
+    "Datenlücke: 'balance' fehlt – Ergebnis eingeschränkt.",
+    "Datenlücke: 'cashflow' fehlt – Ergebnis eingeschränkt."
+  ]
+}

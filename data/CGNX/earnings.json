@@ -1,0 +1,9 @@
+{"symbol":"CGNX","annualEarnings":[{"fiscalDateEnding":"2025-12-31","reportedEPS":"1.01"},{"fiscalDateEnding":"2024-12-31","reportedEPS":"0.74"},{"fiscalDateEnding":"2023-12-31","reportedEPS":"0.72"},{"fiscalDateEnding":"2022-12-31","reportedEPS":"1.31"},{"fiscalDateEnding":"2021-12-31","reportedEPS":"1.49"}],"quarterlyEarnings":[
+{"fiscalDateEnding":"2026-09-30","reportedDate":"2026-11-04","reportedEPS":"0.53","estimatedEPS":"0.51","surprise":"0.02","surprisePercentage":"3.9216"},
+{"fiscalDateEnding":"2026-06-30","reportedDate":"2026-08-05","reportedEPS":"0.45","estimatedEPS":"0.42","surprise":"0.03","surprisePercentage":"7.1429"},
+{"fiscalDateEnding":"2026-03-31","reportedDate":"2026-05-06","reportedEPS":"0.34","estimatedEPS":"0.25","surprise":"0.09","surprisePercentage":"36"},
+{"fiscalDateEnding":"2025-12-31","reportedDate":"2026-02-11","reportedEPS":"0.27","estimatedEPS":"0.22","surprise":"0.05","surprisePercentage":"22.7273"},
+{"fiscalDateEnding":"2025-09-30","reportedDate":"2025-10-29","reportedEPS":"0.33","estimatedEPS":"0.29","surprise":"0.04","surprisePercentage":"13.7931"},
+{"fiscalDateEnding":"2025-06-30","reportedDate":"2025-07-30","reportedEPS":"0.25","estimatedEPS":"0.24","surprise":"0.01","surprisePercentage":"4.1667"},
+{"fiscalDateEnding":"2025-03-31","reportedDate":"2025-04-30","reportedEPS":"0.16","estimatedEPS":"0.13","surprise":"0.03","surprisePercentage":"23.0769"},
+{"fiscalDateEnding":"2024-12-31","reportedDate":"2025-02-12","reportedEPS":"0.2","estimatedEPS":"0.16","surprise":"0.04","surprisePercentage":"25"}]}

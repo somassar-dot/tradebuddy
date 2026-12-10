@@ -1,0 +1,208 @@
+{
+  "ticker": "BSL.DE",
+  "name": "Basler AG",
+  "datum": "2026-12-10",
+  "kurs": 23.2,
+  "währung": "USD",
+  "horizont": "invest",
+  "gesamt": 53.6,
+  "urteil": "HALTEN / BEOBACHTEN",
+  "konfidenz": "mittel",
+  "scores": {
+    "Fundamental": null,
+    "Technik": 53.6,
+    "Sentiment": null
+  },
+  "technik": {
+    "score": 53.6,
+    "trend": "seitwärts",
+    "teilscores": {
+      "Langfristtrend": 62,
+      "Mittelfristtrend": 66,
+      "Momentum": 25.0,
+      "Volumen": 61.5111,
+      "Struktur": 55.0,
+      "Relative Stärke": 50.0
+    },
+    "indikatoren": {
+      "sma10w": 22.545,
+      "sma40w": 22.9065,
+      "sma40w_slope_4w_pct": 3.6145,
+      "rsi14w": 51.5449,
+      "macd_w_hist": -0.1326,
+      "high_52w": 31.9,
+      "low_52w": 11.3758,
+      "dist_52w_high_pct": -27.2727,
+      "pos_in_52w_range_pct": 57.6109,
+      "sma20": 23.21,
+      "sma50": 22.934,
+      "ema21": 23.2288,
+      "rsi14": 49.9484,
+      "macd": 0.0205,
+      "macd_signal": 0.0533,
+      "macd_hist": -0.0329,
+      "bb_upper": 24.8497,
+      "bb_lower": 21.5703,
+      "atr14": 1.1859,
+      "atr_pct": 5.1115,
+      "adx14": 10.6913,
+      "plus_di": 19.9127,
+      "minus_di": 20.1866,
+      "stoch_k": 52.0,
+      "stoch_d": 49.3737,
+      "vol_ratio": 0.3625,
+      "up_down_volume": 1.1628,
+      "ext_ema21_atr": -0.0243,
+      "dist_support_atr": 0.4638
+    },
+    "performance": {
+      "1M": 6.1785,
+      "3M": 4.7404,
+      "6M": -26.2321,
+      "1J": 70.2489,
+      "3J": 110.9606,
+      "YTD": 53.224,
+      "1W": -4.918
+    },
+    "unterstützungen": [
+      [
+        22.65,
+        4
+      ],
+      [
+        21.37,
+        5
+      ],
+      [
+        20.19,
+        6
+      ],
+      [
+        18.91,
+        1
+      ],
+      [
+        16.68,
+        4
+      ]
+    ],
+    "widerstände": [
+      [
+        23.65,
+        2
+      ],
+      [
+        24.82,
+        9
+      ],
+      [
+        26.32,
+        4
+      ],
+      [
+        29.85,
+        3
+      ],
+      [
+        31.9,
+        2
+      ]
+    ],
+    "signale": [
+      [
+        "Trend",
+        "Kurs über der 40-Wochen-Linie (≈200-Tage-Linie)",
+        1
+      ],
+      [
+        "Trend",
+        "Death Cross (SMA10w unter SMA40w) in den letzten 8 Wochen",
+        -1.5
+      ],
+      [
+        "Trend",
+        "ADX 11: kein klarer Trend (Range-Markt)",
+        0
+      ],
+      [
+        "Momentum",
+        "RSI 50 – bärische Zone",
+        -0.5
+      ],
+      [
+        "Momentum",
+        "MACD-Verkaufssignal in den letzten 5 Tagen",
+        -1
+      ],
+      [
+        "Volatilität",
+        "Bollinger-Squeeze: Volatilität sehr niedrig – größere Bewegung wahrscheinlich",
+        0
+      ],
+      [
+        "Struktur",
+        "Kurs direkt an Unterstützung 22.65 (enges Stop-Risiko)",
+        0.5
+      ]
+    ]
+  },
+  "fundamental": {
+    "score": null,
+    "teilscores": {},
+    "kennzahlen": {},
+    "piotroski": null,
+    "altman": {},
+    "dcf": {},
+    "fair_value": {},
+    "signale": [
+      [
+        "Daten",
+        "Keine Finanzberichte vorhanden – Fundamental-Score nicht berechenbar",
+        0
+      ]
+    ]
+  },
+  "news": {
+    "score": null,
+    "artikel": 0,
+    "top": []
+  },
+  "insider": {
+    "score": null,
+    "käufe": 0,
+    "verkäufe": 0
+  },
+  "plan": {
+    "setup": "Range: Kauf nahe Unterstützung",
+    "einstieg_zone": [
+      22.65,
+      23.2
+    ],
+    "einstieg": 22.93,
+    "stop": 20.78,
+    "stop_abstand_%": 9.37,
+    "ziele": [
+      26.32,
+      29.85
+    ],
+    "crv": [
+      1.58,
+      3.22
+    ],
+    "stück": 46,
+    "positionswert": 1054.55,
+    "risiko_eur": 98.8,
+    "hürden": [
+      23.65,
+      24.82
+    ],
+    "konto": 10000,
+    "risiko_%": 1.0,
+    "atr": 1.19
+  },
+  "warnungen": [
+    "Datenlücke: 'income' fehlt – Ergebnis eingeschränkt.",
+    "Datenlücke: 'balance' fehlt – Ergebnis eingeschränkt.",
+    "Datenlücke: 'cashflow' fehlt – Ergebnis eingeschränkt."
+  ]
+}

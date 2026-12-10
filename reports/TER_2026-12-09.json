@@ -1,0 +1,322 @@
+{
+  "ticker": "TER",
+  "name": "Teradyne, Inc.",
+  "datum": "2026-12-09",
+  "kurs": 228.66,
+  "währung": "USD",
+  "horizont": "invest",
+  "gesamt": 45.8,
+  "urteil": "REDUZIEREN",
+  "konfidenz": "niedrig",
+  "scores": {
+    "Fundamental": 57.2,
+    "Technik": 24.4,
+    "Sentiment": 42.0
+  },
+  "technik": {
+    "score": 24.4,
+    "trend": "Abwärtstrend",
+    "teilscores": {
+      "Langfristtrend": 15,
+      "Mittelfristtrend": 2,
+      "Momentum": 50.0,
+      "Volumen": 35.1281,
+      "Struktur": 50.0,
+      "Relative Stärke": 0.0
+    },
+    "indikatoren": {
+      "sma10w": 249.5646,
+      "sma40w": 340.3516,
+      "sma40w_slope_4w_pct": -2.0631,
+      "rsi14w": 39.4676,
+      "macd_w_hist": -14.8912,
+      "high_52w": 487.413,
+      "low_52w": 190.91,
+      "dist_52w_high_pct": -53.087,
+      "pos_in_52w_range_pct": 12.7317,
+      "sma20": 234.0953,
+      "sma50": 293.5311,
+      "ema21": 240.8668,
+      "rsi14": 43.6474,
+      "macd": -14.6623,
+      "macd_signal": -18.5709,
+      "macd_hist": 3.9086,
+      "bb_upper": 266.0365,
+      "bb_lower": 202.1541,
+      "atr14": 19.3236,
+      "atr_pct": 8.4508,
+      "adx14": 27.1398,
+      "plus_di": 22.3311,
+      "minus_di": 32.1819,
+      "stoch_k": 54.2463,
+      "stoch_d": 47.5068,
+      "vol_ratio": 0.6515,
+      "up_down_volume": 0.7532,
+      "ext_ema21_atr": -0.5997,
+      "dist_support_atr": 1.1437,
+      "rel_strength_3m_pp": -33.5557,
+      "rel_strength_6m_pp": -45.028
+    },
+    "performance": {
+      "1M": 11.7322,
+      "3M": -38.4055,
+      "6M": -47.7317,
+      "1J": 17.3662,
+      "3J": 114.6409,
+      "YTD": 10.3658,
+      "1W": -5.1203
+    },
+    "unterstützungen": [
+      [
+        206.56,
+        2
+      ],
+      [
+        189.55,
+        5
+      ],
+      [
+        100.15,
+        1
+      ],
+      [
+        65.44,
+        1
+      ]
+    ],
+    "widerstände": [
+      [
+        238.49,
+        1
+      ],
+      [
+        267.76,
+        4
+      ],
+      [
+        283.06,
+        1
+      ],
+      [
+        300.93,
+        6
+      ],
+      [
+        326.65,
+        6
+      ]
+    ],
+    "signale": [
+      [
+        "Trend",
+        "Langfristiger Abwärtstrend: Kurs < SMA10w < SMA40w, SMA40w fällt",
+        -2
+      ],
+      [
+        "Trend",
+        "Death Cross (SMA10w unter SMA40w) in den letzten 8 Wochen",
+        -1.5
+      ],
+      [
+        "Struktur",
+        "-53% unter 52-Wochen-Hoch – angeschlagener Chart",
+        -1
+      ],
+      [
+        "Trend",
+        "Kurzfristig schwach: Kurs < SMA20 < SMA50",
+        -1
+      ],
+      [
+        "Trend",
+        "ADX 27: ausgeprägter Trend abwärts",
+        -1
+      ],
+      [
+        "Momentum",
+        "RSI 44 – bärische Zone",
+        -0.5
+      ],
+      [
+        "Momentum",
+        "Bullische RSI-Divergenz (tieferes Tief im Kurs, höheres Tief im RSI)",
+        1.5
+      ],
+      [
+        "Rel. Stärke",
+        "Underperformance vs. Benchmark: -33.6 PP (3M), -45.0 PP (6M)",
+        -1
+      ]
+    ]
+  },
+  "fundamental": {
+    "score": 57.2,
+    "teilscores": {
+      "Bewertung": 33.2598,
+      "Qualität": 70.3678,
+      "Wachstum": 43.2078,
+      "Bilanz": 100.0,
+      "Gewinndynamik": null
+    },
+    "kennzahlen": {
+      "Kurs": 228.66,
+      "Aktien (Mio.)": 157.502,
+      "Marktkapitalisierung (Mrd.)": 36.0144,
+      "Enterprise Value (Mrd.)": 35.6849,
+      "Nettoverschuldung (Mrd.)": -0.3295,
+      "Umsatz TTM (Mrd.)": 5.0008,
+      "Nettogewinn TTM (Mrd.)": 1.3731,
+      "Free Cashflow TTM (Mrd.)": 1.0249,
+      "EPS TTM": 8.7178,
+      "KGV (P/E)": 26.2292,
+      "KUV (P/S)": 7.2018,
+      "KBV (P/B)": 9.7656,
+      "EV/EBITDA": 19.9175,
+      "EV/Umsatz": 7.1359,
+      "FCF-Rendite %": 2.8457,
+      "Dividendenrendite %": 0.2215,
+      "Aktionärsrendite % (Div.+Rückkauf)": 1.2126,
+      "Bruttomarge %": 59.3215,
+      "Operative Marge %": 32.1147,
+      "Nettomarge %": 27.4571,
+      "FCF-Marge %": 20.4941,
+      "ROE %": 42.8737,
+      "ROA %": 25.1976,
+      "ROIC %": 42.462,
+      "Cash Conversion (OCF/NI)": 0.9683,
+      "SBC/Umsatz %": 439.136,
+      "Umsatzwachstum TTM %": 74.8784,
+      "Gewinnwachstum TTM %": 209.8924,
+      "FCF-Wachstum TTM %": 124.344,
+      "Nettoverschuldung/EBITDA": -0.1839,
+      "Verschuldungsgrad (D/E)": 0.0372,
+      "Current Ratio": 2.08,
+      "Zinsdeckung (EBIT/Zins)": 151.3473,
+      "Umsatz-CAGR 3J %": 0.3682,
+      "EPS-CAGR 3J %": -8.1712,
+      "Umsatz letztes Quartal YoY %": 69.7781,
+      "PEG": null,
+      "Op.-Margen-Trend 3J (PP)": -5.9909
+    },
+    "piotroski": 6,
+    "altman": {
+      "z": 15.27,
+      "zone": "sicher"
+    },
+    "dcf": {
+      "fcf_basis_mrd": 1.0249,
+      "wacc": 0.09,
+      "terminal": 0.025,
+      "sbc_abgezogen": false,
+      "szenarien": {
+        "Bär": {
+          "wachstum_%": 10.0,
+          "wacc_%": 10.0,
+          "wert_je_aktie": 122.4512
+        },
+        "Basis": {
+          "wachstum_%": 15.0,
+          "wacc_%": 9.0,
+          "wert_je_aktie": 172.9346
+        },
+        "Bulle": {
+          "wachstum_%": 19.0,
+          "wacc_%": 8.5,
+          "wert_je_aktie": 220.2396
+        }
+      },
+      "impliziertes_wachstum_%": 22.1974
+    },
+    "fair_value": {
+      "komponenten": {
+        "DCF (Basis)": 172.9346,
+        "Faires KGV": 69.7423
+      },
+      "faires_kgv": 8.0,
+      "fair_value": 134.2375,
+      "upside_%": -41.2938
+    },
+    "signale": [
+      [
+        "Bewertung",
+        "Fairer Wert ≈ 134.24 USD → -41% Potenzial",
+        -1.5
+      ],
+      [
+        "Bewertung",
+        "Kurs impliziert ~22.2% FCF-Wachstum p.a. (Reverse-DCF)",
+        0
+      ],
+      [
+        "Qualität",
+        "Exzellente Kapitalrendite: ROIC 42%",
+        1.5
+      ],
+      [
+        "Qualität",
+        "Piotroski F-Score 6/9",
+        0
+      ],
+      [
+        "Bilanz",
+        "Netto-Cash-Position",
+        1
+      ],
+      [
+        "Wachstum",
+        "Umsatzwachstum TTM +74.9%",
+        1
+      ],
+      [
+        "Qualität",
+        "Hohe aktienbasierte Vergütung (439% vom Umsatz) verwässert",
+        -1
+      ]
+    ]
+  },
+  "news": {
+    "score": null,
+    "artikel": 0,
+    "top": []
+  },
+  "insider": {
+    "score": 42.0,
+    "käufe": 0,
+    "verkäufe": 20,
+    "kaufvolumen": 0.0,
+    "verkaufsvolumen": 11284211.14,
+    "monate": 6
+  },
+  "plan": {
+    "setup": "Nur bei Trendwende: Kauf erst über Widerstand",
+    "einstieg_zone": [
+      238.49,
+      244.29
+    ],
+    "einstieg": 241.39,
+    "stop": 196.9,
+    "stop_abstand_%": 18.43,
+    "ziele": [
+      300.93,
+      326.65
+    ],
+    "crv": [
+      1.34,
+      1.92
+    ],
+    "stück": 2,
+    "positionswert": 482.78,
+    "risiko_eur": 88.98,
+    "hürden": [
+      267.76,
+      283.06
+    ],
+    "konto": 10000,
+    "risiko_%": 1.0,
+    "atr": 19.32
+  },
+  "warnungen": [
+    "Fair Value liegt 41% unter dem Kurs – Trade rein technisch begründet, enger Stop.",
+    "Fundamental (57) und Technik (24) widersprechen sich deutlich."
+  ]
+}
